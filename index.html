@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>College Notice & Event Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, #5f6c78, #b0b8bf);
+}
+
+/* Header */
+.header {
+  background: #0d2b45;
+  color: white;
+  padding: 14px;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.header small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Center container */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 25px;
+  border-radius: 8px;
+  width: 360px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Inputs */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #4aa3ff;
+  border: none;
+  color: white;
+  font-weight: bold;
+  margin-top: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2f8efc;
+}
+
+/* Section container */
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+/* Panels */
+.panel {
+  background: #cfd6dc;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+/* Notice */
+.notice {
+  background: #d9b3b3;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+/* Event */
+.event {
+  background: #c6d0d6;
+  padding: 15px;
+  border-left: 6px solid orange;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+label {
+  font-size: 14px;
+}
+
+.admin-title,
+.student-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>College Notice & Event Portal</h1>
+  <small>Official College Information System</small>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="center">
+  <div class="card">
+    <h2 style="text-align:center;">Login</h2>
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p style="text-align:center; font-size:13px;">
+      Don't have an account? <span style="color:#2f8efc;">Create account</span>
+    </p>
+  </div>
+</div>
+
+<!-- ADMIN UI -->
+<div id="adminPage" class="container hidden">
+  <div class="admin-title">Admin UI</div>
+
+  <div class="panel">
+    <h3>➕ Add Notice</h3>
+    <input id="noticeText" placeholder="Notice text">
+    <label><input type="checkbox"> Mark as important</label>
+    <button onclick="addNotice()">Add Notice</button>
+  </div>
+
+  <div class="panel">
+    <h3>➕ Add Event</h3>
+    <input id="eventTitle" placeholder="Event Title">
+    <textarea id="eventDesc" placeholder="Description"></textarea>
+    <input type="date" id="eventDate">
+    <button onclick="addEvent()">Add Event</button>
+  </div>
+</div>
+
+<!-- STUDENT UI -->
+<div id="studentPage" class="container hidden">
+  <div class="student-title">Student UI</div>
+
+  <div class="panel">
+    <h3>📌 Notices</h3>
+    <div id="noticeList"></div>
+  </div>
+
+  <div class="panel">
+    <h3>📅 Events</h3>
+    <div id="eventList"></div>
+  </div>
+</div>
+
+<script>
+function login() {
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("adminPage").classList.remove("hidden");
+  document.getElementById("studentPage").classList.remove("hidden");
+}
+
+function addNotice() {
+  const text = document.getElementById("noticeText").value;
+  if (!text) return;
+
+  const notice = document.createElement("div");
+  notice.className = "notice";
+  notice.innerHTML = `<strong>${text}</strong><br><small>${new Date().toLocaleString()}</small>`;
+  document.getElementById("noticeList").appendChild(notice);
+
+  document.getElementById("noticeText").value = "";
+}
+
+function addEvent() {
+  const title = document.getElementById("eventTitle").value;
+  const desc = document.getElementById("eventDesc").value;
+  const date = document.getElementById("eventDate").value;
+  if (!title || !desc || !date) return;
+
+  const event = document.createElement("div");
+  event.className = "event";
+  event.innerHTML = `<strong>${title}</strong><p>${desc}</p><small>${date}</small>`;
+  document.getElementById("eventList").appendChild(event);
+
+  document.getElementById("eventTitle").value = "";
+  document.getElementById("eventDesc").value = "";
+  document.getElementById("eventDate").value = "";
+}
+</script>
+
+</body>
+</html>
